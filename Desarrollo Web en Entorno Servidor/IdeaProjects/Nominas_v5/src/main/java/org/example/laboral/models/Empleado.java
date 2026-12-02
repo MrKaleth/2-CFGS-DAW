@@ -1,6 +1,6 @@
-package laboral.models;
+package org.example.laboral.models;
 
-import laboral.exceptions.DatosNoCorrectosException;
+import org.example.laboral.exceptions.DatosNoCorrectosException;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,15 +16,14 @@ public class Empleado extends Persona {
     /**
      * La categoría profesional del empleado (debe estar comprendida entre 1 y 10).
      * -- GETTER --
-     *  Obtiene la categoría profesional del empleado.
-     *
-     *
+     * Obtiene la categoría profesional del empleado.
+     * <p>
+     * <p>
      * -- SETTER --
-     *  Modifica la categoría profesional del empleado.
+     * Modifica la categoría profesional del empleado.
      *
-     @return Un número entero que representa la categoría.
-      * @param categoria La nueva categoría que se desea asignar.
-
+     * @return Un número entero que representa la categoría.
+     * @param categoria La nueva categoría que se desea asignar.
      */
     @Setter
     @Getter

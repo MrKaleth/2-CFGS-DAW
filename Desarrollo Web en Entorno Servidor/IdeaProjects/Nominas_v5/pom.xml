@@ -10,18 +10,23 @@
     <packaging>war</packaging>
 
     <properties>
-        <maven.compiler.source>27</maven.compiler.source>
-        <maven.compiler.target>27</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <spring.version>6.2.1</spring.version>
         <lombok.version>1.18.38</lombok.version>
     </properties>
 
     <dependencies>
-        <!-- 1. SPRING FRAMEWORK WEB MVC (Incluye spring-context, beans, core y web) -->
+        <!-- 1. SPRING FRAMEWORK WEB MVC Y JDBC -->
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
+            <version>${spring.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-jdbc</artifactId>
             <version>${spring.version}</version>
         </dependency>
 
@@ -39,7 +44,7 @@
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-nop</artifactId>
+            <artifactId>slf4j-simple</artifactId>
             <version>2.0.16</version>
         </dependency>
 
@@ -50,8 +55,6 @@
             <version>6.0.0</version>
             <scope>provided</scope>
         </dependency>
-
-        <!-- JSTL para etiquetas en vistas JSP -->
         <dependency>
             <groupId>org.glassfish.web</groupId>
             <artifactId>jakarta.servlet.jsp.jstl</artifactId>
@@ -64,7 +67,7 @@
         </dependency>
     </dependencies>
 
-    <!-- 4. PLUGINS (Compilación con Lombok, WAR sin web.xml y Javadoc) -->
+    <!-- 4. PLUGINS -->
     <build>
         <plugins>
             <plugin>
@@ -94,10 +97,9 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.10.1</version>
+                <version>3.11.2</version>
                 <configuration>
-                    <reportOutputDirectory>${project.basedir}</reportOutputDirectory>
-                    <destDir>documentacion_javadoc</destDir>
+                    <outputDirectory>${project.basedir}/documentacion_javadoc</outputDirectory>
                     <doclint>none</doclint>
                 </configuration>
             </plugin>

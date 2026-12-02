@@ -1,4 +1,4 @@
-package laboral.models;
+package org.example.laboral.models;
 
 /**
  * Clase encargada de gestionar el cálculo de las retribuciones económicas de los empleados.

@@ -8,15 +8,27 @@
            http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
            http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
-    <context:component-scan base-package="org.example"/>
+    <!-- 1. Escanea todos los paquetes dentro de laboral.* (@Controller, @Service, @Repository) -->
+    <context:component-scan base-package="org.example.laboral"/>
 
-    <!-- Habilita anotaciones como @GetMapping y @PostMapping -->
+    <!-- 2. Habilita @GetMapping, @PostMapping, @RequestParam, etc. -->
     <mvc:annotation-driven/>
 
-    <!-- Configura dónde están las vistas JSP -->
+    <!-- 3. Permite servir archivos estáticos (CSS, JS, imágenes) sin que Spring dé 404 -->
+    <mvc:default-servlet-handler/>
+
+    <!-- 4. Configura dónde están las vistas JSP (asegúrate de mover la carpeta views a WEB-INF/views) -->
     <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
         <property name="prefix" value="/WEB-INF/views/"/>
         <property name="suffix" value=".jsp"/>
+    </bean>
+
+    <!-- 5. Conexión a MariaDB gestionada por Spring (sustituye a DBConnection) -->
+    <bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
+        <property name="driverClassName" value="org.mariadb.jdbc.Driver"/>
+        <property name="url" value="jdbc:mariadb://localhost:3307/gestion_nominas?allowPublicKeyRetrieval=true"/>
+        <property name="username" value="root"/>
+        <property name="password" value="123456"/>
     </bean>
 
 </beans>

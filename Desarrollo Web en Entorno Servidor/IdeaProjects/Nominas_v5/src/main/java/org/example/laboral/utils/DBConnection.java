@@ -1,4 +1,4 @@
-package laboral.utils;
+package org.example.laboral.utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

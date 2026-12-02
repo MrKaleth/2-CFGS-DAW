@@ -1,7 +1,7 @@
-package laboral.repository;
+package org.example.laboral.repository;
 
-import laboral.exceptions.DatosNoCorrectosException;
-import laboral.models.Empleado;
+import org.example.laboral.exceptions.DatosNoCorrectosException;
+import org.example.laboral.models.Empleado;
 
 import java.io.*;
 import java.util.ArrayList;

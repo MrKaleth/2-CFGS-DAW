@@ -1,6 +1,6 @@
-package laboral.repository;
+package org.example.laboral.repository;
 
-import laboral.models.Empleado;
+import org.example.laboral.models.Empleado;
 
 import java.util.List;
 

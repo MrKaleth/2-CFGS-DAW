@@ -1,28 +1,24 @@
-package laboral.repository;
+package org.example.laboral.repository;
 
-import laboral.exceptions.DatosNoCorrectosException;
-import laboral.models.Empleado;
-import laboral.models.Nomina;
-import laboral.utils.DBConnection;
+import org.example.laboral.exceptions.DatosNoCorrectosException;
+import org.example.laboral.models.Empleado;
+import org.example.laboral.models.Nomina;
+import org.springframework.stereotype.Repository;
 
+import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class EmpleadoRepositoryImpl implements EmpleadoRepository {
 
-    private static EmpleadoRepositoryImpl instance;
+    private final DataSource dataSource;
     private final EmpleadoFTXT empleadoFTXT = new EmpleadoFTXT();
     private final EmpleadoFDat empleadoFDat = new EmpleadoFDat();
 
-    private EmpleadoRepositoryImpl() {
-    }
-
-    public static synchronized EmpleadoRepositoryImpl getInstance() {
-        if (instance == null) {
-            instance = new EmpleadoRepositoryImpl();
-        }
-        return instance;
+    public EmpleadoRepositoryImpl(DataSource dataSource) {
+        this.dataSource = dataSource;
     }
 
     @Override
@@ -31,7 +27,7 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository {
                 "VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE nombre=?, sexo=?, categoria=?, anyos=?";
         String sqlNomina = "INSERT INTO Nominas (dni, sueldo) VALUES (?, ?) ON DUPLICATE KEY UPDATE sueldo=?";
 
-        try (Connection conn = DBConnection.getConnection()) {
+        try (Connection conn = dataSource.getConnection()) {
             conn.setAutoCommit(false);
             try (PreparedStatement psEmp = conn.prepareStatement(sqlEmpleado);
                  PreparedStatement psNom = conn.prepareStatement(sqlNomina)) {
@@ -77,7 +73,7 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository {
         List<Empleado> lista = new ArrayList<>();
         String sql = "SELECT * FROM Empleados";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = dataSource.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
@@ -104,7 +100,7 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository {
         String sql = "SELECT * FROM Empleados WHERE dni = ?";
         Empleado empleadoEncontrado = null;
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, dni);
             try (ResultSet rs = ps.executeQuery()) {
@@ -127,7 +123,7 @@ public class EmpleadoRepositoryImpl implements EmpleadoRepository {
         String sql = "SELECT sueldo FROM Nominas WHERE dni = ?";
         int salario = -1;
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, dni);
             try (ResultSet rs = ps.executeQuery()) {

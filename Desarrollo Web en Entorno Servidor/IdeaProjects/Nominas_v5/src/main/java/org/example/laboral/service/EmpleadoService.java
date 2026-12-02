@@ -1,25 +1,18 @@
-package laboral.services;
+package org.example.laboral.service;
 
-import laboral.models.Empleado;
-import laboral.repository.EmpleadoRepository;
-import laboral.repository.EmpleadoRepositoryImpl;
+import org.example.laboral.models.Empleado;
+import org.example.laboral.repository.EmpleadoRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class EmpleadoService {
 
     private final EmpleadoRepository repositorio;
-    private static EmpleadoService instance;
 
     public EmpleadoService(EmpleadoRepository repositorio) {
         this.repositorio = repositorio;
-    }
-
-    public static synchronized EmpleadoService getInstance() {
-        if (instance == null) {
-            instance = new EmpleadoService(EmpleadoRepositoryImpl.getInstance());
-        }
-        return instance;
     }
 
     private static final String RUTA_NUEVOS_TXT = "src/main/resources/data/empleadosNuevos.txt";

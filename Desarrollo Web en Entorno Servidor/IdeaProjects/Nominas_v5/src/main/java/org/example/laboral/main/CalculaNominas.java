@@ -1,29 +1,30 @@
-package laboral.main;
+package org.example.laboral.main;
 
-import laboral.exceptions.DatosNoCorrectosException;
-import laboral.models.Empleado;
-import laboral.services.EmpleadoService;
+import org.example.laboral.exceptions.DatosNoCorrectosException;
+import org.example.laboral.models.Empleado;
+import org.example.laboral.repository.EmpleadoRepositoryImpl;
+import org.example.laboral.service.EmpleadoService;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 import java.util.List;
 import java.util.Scanner;
 
-/**
- * Clase principal que gestiona la interfaz de usuario por consola.
- * Permite interactuar con el sistema de control de nóminas a través de un menú.
- *
- * @author Darío Bonilla
- * @version 2.0
- */
 public class CalculaNominas {
 
-    private final EmpleadoService servicio = EmpleadoService.getInstance();
+    private final EmpleadoService servicio;
     private final Scanner scanner = new Scanner(System.in);
 
-    /**
-     * Punto de entrada principal de la aplicación.
-     *
-     * @param args Argumentos de la línea de comandos (no utilizados).
-     */
+    public CalculaNominas() {
+        DriverManagerDataSource ds = new DriverManagerDataSource();
+        ds.setDriverClassName("org.mariadb.jdbc.Driver");
+        ds.setUrl("jdbc:mariadb://localhost:3307/gestion_nominas?allowPublicKeyRetrieval=true");
+        ds.setUsername("root");
+        ds.setPassword("123456");
+        this.servicio = new EmpleadoService(new EmpleadoRepositoryImpl(ds));
+    }
+
+    // El resto de métodos (main, ejecutarMenu, procesarOpcion, etc.) se quedan exactamente igual
+
     public static void main(String[] args) {
         CalculaNominas programa = new CalculaNominas();
         programa.ejecutarMenu();

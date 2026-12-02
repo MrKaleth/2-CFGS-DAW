@@ -1,131 +1,109 @@
-package laboral.controllers;
+package org.example.laboral.controllers;
 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import laboral.models.Empleado;
-import laboral.services.EmpleadoService;
+import org.example.laboral.exceptions.DatosNoCorrectosException;
+import org.example.laboral.models.Empleado;
+import org.example.laboral.service.EmpleadoService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EmpleadoController extends HttpServlet {
+@Controller
+@RequestMapping("/empleados")
+public class EmpleadoController {
 
-    private final EmpleadoService servicio = EmpleadoService.getInstance();
+    private final EmpleadoService servicio;
 
-    @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String action = req.getParameter("action");
-        if (action == null) {
-            action = "mostrar";
-        }
-
-        try {
-            switch (action) {
-                case "mostrar":
-                    mostrarEmpleados(req, resp);
-                    break;
-                case "buscar":
-                    buscarEmpleado(req, resp);
-                    break;
-                case "editar":
-                    mostrarFormularioEdicion(req, resp);
-                    break;
-                default:
-                    mostrarEmpleados(req, resp);
-                    break;
-            }
-        } catch (Exception e) {
-            manejarError(req, resp, "Error procesando la petición GET: " + e.getMessage());
-        }
+    public EmpleadoController(EmpleadoService servicio) {
+        this.servicio = servicio;
     }
 
-    @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        String action = req.getParameter("action");
-
-        try {
-            switch (action) {
-                case "modificar":
-                    modificarEmpleado(req, resp);
-                    break;
-                case "consultarSalario":
-                    consultarSalario(req, resp);
-                    break;
-                default:
-                    manejarError(req, resp, "Acción POST no reconocida.");
-                    break;
-            }
-        } catch (Exception e) {
-            manejarError(req, resp, "Error procesando la petición POST: " + e.getMessage());
-        }
-    }
-
-    private void mostrarEmpleados(HttpServletRequest req, HttpServletResponse resp) throws Exception {
+    @GetMapping({"", "/mostrar"})
+    public String mostrarEmpleados(Model model) {
         List<Empleado> listaEmpleados = servicio.obtenerTodos();
-        req.setAttribute("empleados", listaEmpleados);
-        req.getRequestDispatcher("views/mostrar_empleados.jsp").forward(req, resp);
+        model.addAttribute("empleados", listaEmpleados);
+        return "mostrar_empleados";
     }
 
-    private void buscarEmpleado(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        String criterio = req.getParameter("criterio");
+    // GET /empleados/formBuscar -> abre form_buscar.jsp
+    @GetMapping("/formBuscar")
+    public String mostrarFormularioBusqueda() {
+        return "form_buscar";
+    }
+
+    // GET /empleados/formSalario -> abre form_salario.jsp
+    @GetMapping("/formSalario")
+    public String mostrarFormularioSalario() {
+        return "form_salario";
+    }
+
+    @GetMapping("/buscar")
+    public String buscarEmpleado(@RequestParam(value = "criterio", required = false) String criterio, Model model) {
         List<Empleado> todos = servicio.obtenerTodos();
         List<Empleado> resultados = new ArrayList<>();
 
         if (criterio != null && !criterio.trim().isEmpty()) {
             String busqueda = criterio.toLowerCase().trim();
             for (Empleado emp : todos) {
-                if (emp.getDni().toLowerCase().contains(busqueda) || emp.getNombre().toLowerCase().contains(busqueda) || String.valueOf(emp.getSexo()).toLowerCase().contains(busqueda) || String.valueOf(emp.getCategoria()).contains(busqueda) || String.valueOf(emp.getAnyosTrabajados()).contains(busqueda)) {
+                if (emp.getDni().toLowerCase().contains(busqueda) ||
+                        emp.getNombre().toLowerCase().contains(busqueda) ||
+                        String.valueOf(emp.getSexo()).toLowerCase().contains(busqueda) ||
+                        String.valueOf(emp.getCategoria()).contains(busqueda) ||
+                        String.valueOf(emp.getAnyosTrabajados()).contains(busqueda)) {
                     resultados.add(emp);
                 }
             }
         }
-        req.setAttribute("empleados", resultados);
-        req.setAttribute("criterio", criterio);
-        req.getRequestDispatcher("views/resultado_busqueda.jsp").forward(req, resp);
+        model.addAttribute("empleados", resultados);
+        model.addAttribute("criterio", criterio);
+        return "resultado_busqueda";
     }
 
-    private void mostrarFormularioEdicion(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        String dni = req.getParameter("dni");
+    @GetMapping("/editar")
+    public String mostrarFormularioEdicion(@RequestParam("dni") String dni, Model model) {
         Empleado emp = servicio.obtenerPorDni(dni);
         if (emp != null) {
-            req.setAttribute("empleado", emp);
-            req.getRequestDispatcher("views/form_modificar.jsp").forward(req, resp);
+            model.addAttribute("empleado", emp);
+            return "form_modificar";
         } else {
-            manejarError(req, resp, "Empleado no encontrado.");
+            model.addAttribute("mensajeError", "Empleado no encontrado.");
+            return "error";
         }
     }
 
-    private void modificarEmpleado(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        String dni = req.getParameter("dni");
-        String nombre = req.getParameter("nombre");
-        Character sexo = req.getParameter("sexo").charAt(0);
-        int categoria = Integer.parseInt(req.getParameter("categoria"));
-        int anyos = Integer.parseInt(req.getParameter("anyos"));
+    @PostMapping("/modificar")
+    public String modificarEmpleado(
+            @RequestParam("dni") String dni,
+            @RequestParam("nombre") String nombre,
+            @RequestParam("sexo") Character sexo,
+            @RequestParam("categoria") int categoria,
+            @RequestParam("anyos") int anyos) throws DatosNoCorrectosException {
 
         Empleado emp = new Empleado(sexo, dni, nombre, categoria, anyos);
         servicio.altaEmpleado(emp);
 
-        resp.sendRedirect(req.getContextPath() + "/empleados?action=mostrar");
+        return "redirect:/empleados/mostrar";
     }
 
-    private void consultarSalario(HttpServletRequest req, HttpServletResponse resp) throws Exception {
-        String dni = req.getParameter("dni");
+    @PostMapping("/consultarSalario")
+    public String consultarSalario(@RequestParam("dni") String dni, Model model) {
         int salario = servicio.obtenerSalarioPorDni(dni);
 
         if (salario == -1) {
-            manejarError(req, resp, "No se ha encontrado ningún empleado con el DNI: " + dni);
+            model.addAttribute("mensajeError", "No se ha encontrado ningún empleado con el DNI: " + dni);
+            return "error";
         } else {
-            req.setAttribute("dniBuscado", dni);
-            req.setAttribute("salarioEncontrado", salario);
-            req.getRequestDispatcher("views/mostrar_salario.jsp").forward(req, resp);
+            model.addAttribute("dniBuscado", dni);
+            model.addAttribute("salarioEncontrado", salario);
+            return "mostrar_salario";
         }
     }
 
-    private void manejarError(HttpServletRequest req, HttpServletResponse resp, String mensaje) throws ServletException, IOException {
-        req.setAttribute("mensajeError", mensaje);
-        req.getRequestDispatcher("views/error.jsp").forward(req, resp);
+    @ExceptionHandler(Exception.class)
+    public String manejarError(Exception e, Model model) {
+        model.addAttribute("mensajeError", "Error procesando la petición: " + e.getMessage());
+        return "error";
     }
 }

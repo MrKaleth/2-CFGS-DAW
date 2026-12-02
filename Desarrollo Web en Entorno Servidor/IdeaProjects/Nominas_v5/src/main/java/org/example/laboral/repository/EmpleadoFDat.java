@@ -1,10 +1,9 @@
-package laboral.repository;
+package org.example.laboral.repository;
 
-import laboral.models.Empleado;
-import laboral.models.Nomina;
+import org.example.laboral.models.Empleado;
+import org.example.laboral.models.Nomina;
 
 import java.io.DataOutputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;

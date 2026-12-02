@@ -1,4 +1,4 @@
-package laboral.models;
+package org.example.laboral.models;
 
 import lombok.Getter;
 import lombok.Setter;
