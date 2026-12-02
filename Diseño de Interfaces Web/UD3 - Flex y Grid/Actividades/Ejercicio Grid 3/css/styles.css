@@ -1,0 +1,163 @@
+/* RESET GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lobster', cursive;
+    color: #666;
+    background-color: #fff;
+}
+
+.container {
+    width: 90%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 15px 25px;
+    grid-template-areas:
+        "header header header header header header header header"
+        "nav    main   main   main   main   uno    uno    uno"
+        "nav    dos    dos    tres   tres   cuatro cuatro ."
+        "footer footer footer footer footer footer footer footer";
+}
+
+header {
+    grid-area: header;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    padding: 30px 0 15px;
+    border-bottom: 1px solid #888;
+}
+
+nav {
+    grid-area: nav;
+    display: grid;
+    align-content: start;
+    gap: 18px;
+    padding: 15px;
+}
+
+nav div {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+main {
+    grid-area: main;
+    border: 1px solid #bbb;
+    border-radius: 16px;
+    padding: 15px;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    min-height: 376px;
+}
+
+main img {
+    width: 80%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+main p {
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Todos los articles */
+article {
+    border: 1px solid #bbb;
+    border-radius: 16px;
+    padding: 15px;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+}
+
+article img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+article h2 {
+    font-size: 21px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Artículo superior (#uno) */
+#uno {
+    grid-area: uno;
+    min-height: 376px;
+}
+
+#uno img {
+    height: 207px;
+}
+
+/* Artículos inferiores (#dos, #tres, #cuatro) */
+#dos {
+    grid-area: dos;
+}
+
+#tres {
+    grid-area: tres;
+}
+
+#cuatro {
+    grid-area: cuatro;
+}
+
+#dos,
+#tres,
+#cuatro {
+    min-height: 282px;
+    transform: translateX(6%);
+}
+
+#dos img,
+#tres img,
+#cuatro img {
+    height: 150px;
+}
+
+/* Pie */
+footer {
+    grid-area: footer;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    border-top: 1px solid #888;
+    padding: 30px;
+    min-height: 100px;
+}
+
+footer address {
+    font-style: normal;
+    font-size: 14px;
+}
+
+footer .copyright {
+    text-align: center;
+    font-size: 14px;
+}
+
+footer .social {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: end;
+    align-items: center;
+    gap: 5px;
+}
+
+footer .social img {
+    width: 48px;
+    height: 50px;
+    object-fit: cover;
+}
