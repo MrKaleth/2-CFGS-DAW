@@ -27,13 +27,11 @@ public class EmpleadoController {
         return "mostrar_empleados";
     }
 
-    // GET /empleados/formBuscar -> abre form_buscar.jsp
     @GetMapping("/formBuscar")
     public String mostrarFormularioBusqueda() {
         return "form_buscar";
     }
 
-    // GET /empleados/formSalario -> abre form_salario.jsp
     @GetMapping("/formSalario")
     public String mostrarFormularioSalario() {
         return "form_salario";

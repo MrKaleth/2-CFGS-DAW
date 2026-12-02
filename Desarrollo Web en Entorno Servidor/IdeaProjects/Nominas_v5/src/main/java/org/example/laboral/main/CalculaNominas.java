@@ -23,8 +23,6 @@ public class CalculaNominas {
         this.servicio = new EmpleadoService(new EmpleadoRepositoryImpl(ds));
     }
 
-    // El resto de métodos (main, ejecutarMenu, procesarOpcion, etc.) se quedan exactamente igual
-
     public static void main(String[] args) {
         CalculaNominas programa = new CalculaNominas();
         programa.ejecutarMenu();
