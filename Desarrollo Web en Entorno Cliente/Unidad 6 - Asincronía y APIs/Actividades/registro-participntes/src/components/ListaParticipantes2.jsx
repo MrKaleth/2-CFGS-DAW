@@ -1,7 +1,7 @@
 import { Participante } from "./Participante"
 
 
-const ListaParticipantes2 = ({ participantes, titulo, eliminarParticipante, cambiarComprobado, eliminarTodos, todosComprobados, iniciarEdicion, }) => {
+const ListaParticipantes2 = ({ participantes, titulo, eliminarParticipante, cambiarComprobado, eliminarTodos, todosComprobados,iniciarEdicion, idComprobado}) => {
 
     // const [textoBuscado, setTextoBuscado] = useState("")
 
@@ -32,7 +32,8 @@ const ListaParticipantes2 = ({ participantes, titulo, eliminarParticipante, camb
                                     participante={participante}
                                     eliminarParticipante={eliminarParticipante}
                                     cambiarComprobado={cambiarComprobado}
-                                    iniciarEdicion={iniciarEdicion}
+                                    iniciarEdicion = {iniciarEdicion}
+                                    idComprobado={idComprobado}
                                 />
                         )
                         }

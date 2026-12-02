@@ -1,5 +1,5 @@
 
-export const Participante = ({ participante, eliminarParticipante, cambiarComprobado, iniciarEdicion, }) => {
+export const Participante = ({ participante, eliminarParticipante, cambiarComprobado, iniciarEdicio, idComprobado }) => {
 
 
   return (
@@ -9,20 +9,23 @@ export const Participante = ({ participante, eliminarParticipante, cambiarCompro
         {
           participante.comprobado ? " Confirmado" : " Pendiente"
         }
-        {
-          iniciarEdicion && <button onClick={() => iniciarEdicion(participante.id)}>Editar</button>
+        {iniciarEdicio &&
+          <button onClick={() => iniciarEdicio(participante.id)}>Editar</button>
         }
-        {cambiarComprobado &&
+
+        { /*
+       {cambiarComprobado &&
           <button onClick={() => cambiarComprobado(participante.id)}>{participante.comprobado ? "Pasar a comprobar" : "Comprobado"}
           </button>
         }
+        */}
+        {/*Tema 6*/}
+        <button onClick={() => cambiarComprobado(participante.id)}>{idComprobado === participante.id ? "Comprobando..." : participante.comprobado ? "Pasar a comprobado" : "Comprobado"}</button>
+
         {eliminarParticipante &&
           <button onClick={() => eliminarParticipante(participante.id)}>
             Eliminar
           </button>}
-
-
-
       </li>
     </>
   )
