@@ -10,9 +10,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3a8a0515-2c24-4b7e-909f-c2a37fff381d" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/laboral/controllers/EmpleadoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/laboral/controllers/EmpleadoController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/laboral/main/CalculaNominas.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/laboral/main/CalculaNominas.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/controllers/EmpleadoController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/controllers/EmpleadoController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/main/CalculaNominas.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/main/CalculaNominas.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -119,6 +120,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Tomcat Server.Tomcat 10.1.61.executor": "Run",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
