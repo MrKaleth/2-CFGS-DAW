@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Error del Sistema</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2>¡Vaya! Se ha producido un problema</h2>
+
+    <div class="msg-error">
+        <p><strong>Detalle:</strong> <span th:text="${mensajeError}">Error inesperado</span></p>
+    </div>
+
+    <a th:href="@{/}" class="btn-volver">Volver al Menú Principal</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modificar Empleado</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2 th:text="'Modificar Datos de: ' + ${empleado.nombre}">Modificar Datos</h2>
+
+    <form th:action="@{/empleados/modificar}" method="post">
+        <div class="form-group">
+            <label>DNI:</label><br>
+            <input type="text" name="dni" th:value="${empleado.dni}" readonly style="background-color: #eee;">
+        </div>
+
+        <div class="form-group">
+            <label>Nombre:</label><br>
+            <input type="text" name="nombre" th:value="${empleado.nombre}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Sexo (M/F):</label><br>
+            <input type="text" name="sexo" th:value="${empleado.sexo}" maxlength="1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Categoría (1-10):</label><br>
+            <input type="number" name="categoria" th:value="${empleado.categoria}" min="1" max="10" required>
+        </div>
+
+        <div class="form-group">
+            <label>Años Trabajados:</label><br>
+            <input type="number" name="anyos" th:value="${empleado.anyosTrabajados}" min="0" required>
+        </div>
+
+        <input type="submit" value="Guardar Cambios y Recalcular Sueldo">
+    </form>
+
+    <a th:href="@{/}" class="btn-volver">Cancelar y Volver</a>
+</div>
+</body>
+</html>

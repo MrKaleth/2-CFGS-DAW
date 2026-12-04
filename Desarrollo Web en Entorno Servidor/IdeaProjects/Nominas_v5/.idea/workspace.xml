@@ -10,10 +10,36 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="3a8a0515-2c24-4b7e-909f-c2a37fff381d" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/dataSources.local.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/dataSources.local.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/controllers/EmpleadoController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/controllers/EmpleadoRestController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/controllers/HomeController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/exceptions/DatosNoCorrectosException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/main/CalculaNominas.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/models/Empleado.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/models/Nomina.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/models/Persona.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/repository/EmpleadoFDat.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/repository/EmpleadoFTXT.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/repository/EmpleadoRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/repository/EmpleadoRepositoryImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/service/EmpleadoService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/java/org/example/laboral/utils/DBConnection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/application.properties" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/data/empleados.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/data/empleadosNuevos.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/data/salarios.dat" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/data/script.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/static/css/styles.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/error.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/form_buscar.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/form_modificar.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/form_salario.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/mostrar_empleados.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/mostrar_salario.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/../Nominas_v6/src/main/resources/templates/resultado_busqueda.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/controllers/EmpleadoController.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/controllers/EmpleadoController.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/main/CalculaNominas.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/artifacts/Nominas_v5_war_exploded/WEB-INF/classes/org/example/laboral/main/CalculaNominas.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/webapp/WEB-INF/dispatcher-servlet.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/webapp/WEB-INF/dispatcher-servlet.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +55,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Jsp File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -127,8 +154,10 @@
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/usuario26/Desktop/GitHub/2ºCFGS DAW/Desarrollo Web en Entorno Servidor/IdeaProjects/Nominas_v5/pom.xml",
     "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "onboarding.tips.debug.path": "C:/Users/usuario26/Desktop/GitHub/2ºCFGS DAW/Desarrollo Web en Entorno Servidor/IdeaProjects/Nominas_v5/src/main/java/org/example/Main.java",

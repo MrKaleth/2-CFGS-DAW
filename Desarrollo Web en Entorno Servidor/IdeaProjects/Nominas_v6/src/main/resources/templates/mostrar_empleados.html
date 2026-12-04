@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Empleados</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Listado de Todos los Empleados</h2>
+
+    <div th:if="${#lists.isEmpty(empleados)}" class="msg-info">
+        No hay empleados registrados en la base de datos.
+    </div>
+
+    <table th:unless="${#lists.isEmpty(empleados)}">
+        <thead>
+        <tr>
+            <th>DNI</th>
+            <th>Nombre</th>
+            <th>Sexo</th>
+            <th>Categoría</th>
+            <th>Años Trabajados</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${empleados}">
+            <td th:text="${emp.dni}"></td>
+            <td th:text="${emp.nombre}"></td>
+            <td th:text="${emp.sexo}"></td>
+            <td th:text="${emp.categoria}"></td>
+            <td th:text="${emp.anyosTrabajados}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/}" class="btn-volver">Volver al Menú Principal</a>
+</div>
+</body>
+</html>

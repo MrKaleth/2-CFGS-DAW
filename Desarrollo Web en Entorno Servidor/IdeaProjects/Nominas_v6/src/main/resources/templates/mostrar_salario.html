@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Salario del Empleado</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Resultado de la Búsqueda</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>DNI del Empleado</th>
+            <th>Salario Actual</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td th:text="${dniBuscado}"></td>
+            <td th:text="${salarioEncontrado} + ' €'"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/empleados/formSalario}" class="btn-volver">Buscar otro DNI</a>
+    <a th:href="@{/}" class="btn-volver" style="background-color: #7f8c8d;">Volver al Menú Principal</a>
+</div>
+</body>
+</html>

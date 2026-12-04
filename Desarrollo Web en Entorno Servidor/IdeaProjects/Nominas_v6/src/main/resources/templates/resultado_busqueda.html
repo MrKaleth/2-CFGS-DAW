@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados de la Búsqueda</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2 th:text="'Resultados para: &quot;' + ${criterio} + '&quot;'">Resultados</h2>
+
+    <div th:if="${#lists.isEmpty(empleados)}" class="msg-info">
+        No se ha encontrado ningún empleado con ese criterio.
+    </div>
+
+    <table th:unless="${#lists.isEmpty(empleados)}">
+        <thead>
+        <tr>
+            <th>DNI</th>
+            <th>Nombre</th>
+            <th>Sexo</th>
+            <th>Categoría</th>
+            <th>Años Trabajados</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${empleados}">
+            <td th:text="${emp.dni}"></td>
+            <td th:text="${emp.nombre}"></td>
+            <td th:text="${emp.sexo}"></td>
+            <td th:text="${emp.categoria}"></td>
+            <td th:text="${emp.anyosTrabajados}"></td>
+            <td>
+                <a th:href="@{/empleados/editar(dni=${emp.dni})}"
+                   style="background:#f39c12; color:white; padding:5px 10px; text-decoration:none; border-radius:3px; display:inline-block;">
+                    Modificar
+                </a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/empleados/formBuscar}" class="btn-volver">Nueva Búsqueda</a>
+    <a th:href="@{/}" class="btn-volver" style="background-color: #7f8c8d;">Menú Principal</a>
+</div>
+</body>
+</html>

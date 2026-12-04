@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar Empleado</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Buscar Empleado en la Base de Datos</h2>
+
+    <form th:action="@{/empleados/buscar}" method="get">
+        <div class="form-group">
+            <label for="criterio">Buscar por (DNI, Nombre, etc.):</label><br>
+            <input type="text" id="criterio" name="criterio" required placeholder="Término de búsqueda...">
+        </div>
+        <input type="submit" value="Buscar Empleados">
+    </form>
+
+    <a th:href="@{/}" class="btn-volver">Volver al Menú Principal</a>
+</div>
+</body>
+</html>

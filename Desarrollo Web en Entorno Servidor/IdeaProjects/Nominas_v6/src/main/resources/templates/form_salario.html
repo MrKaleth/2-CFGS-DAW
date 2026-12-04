@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar Salario</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="container">
+    <h2>Consultar Salario de Empleado</h2>
+
+    <form th:action="@{/empleados/consultarSalario}" method="post">
+        <div class="form-group">
+            <label for="dni">Introduzca el DNI del empleado:</label><br>
+            <input type="text" id="dni" name="dni" required placeholder="Ej: 12345678A">
+        </div>
+        <input type="submit" value="Buscar Salario">
+    </form>
+
+    <a th:href="@{/}" class="btn-volver">Volver al Menú Principal</a>
+</div>
+</body>
+</html>
