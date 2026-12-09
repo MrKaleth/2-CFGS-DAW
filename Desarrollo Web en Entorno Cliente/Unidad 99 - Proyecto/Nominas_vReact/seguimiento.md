@@ -17,3 +17,20 @@
 ### Trabajo en casa
 - **Qué he añadido o corregido:** **NO APLICA** -- No se ha necesitado completar tarea en casa.
 - **Cómo lo he comprobado:** **NO APLICA** -- No se ha necesitado realizar comprobaciones en casa.
+
+## 9 de diciembre
+
+### Trabajo en clase
+- **Qué he hecho funcionar:** 
+  - Carga automática de la plantilla al arrancar la aplicación usando `useEffect` (con dependencias `[]` y función de limpieza) en `App.jsx`, retirando el botón de carga manual.
+  - Nuevo componente `FiltroCategoria.jsx` con selector (*Todas* y categorías del 1 al 10) que filtra el estado `empleados` sin realizar nuevas peticiones al servidor.
+  - Actualización de `ListaEmpleados.jsx` para mostrar los estados *«Cargando empleados…»*, aviso de error, *«No hay empleados registrados»* y *«No hay empleados en esta categoría»*.
+- **Cómo lo he comprobado:** 
+  - Revisando la pestaña **Red** de las DevTools al recargar la página para verificar que se lanza un único `GET /empleados` automático y que cambiar de categoría no genera nuevas peticiones.
+  - Probando los distintos mensajes con `json-server` detenido, con el array de empleados vacío y filtrando por categorías con y sin resultados.
+- **Qué queda pendiente o dónde me he atascado:** 
+  - Sin bloqueos: el filtrado y `useEffect` funcionan.
+
+### Trabajo en casa
+- **Qué he añadido o corregido:** **NO APLICA** -- No se ha necesitado completar tarea en casa.
+- **Cómo lo he comprobado:** **NO APLICA** -- No se ha necesitado realizar comprobaciones en casa.
