@@ -1,0 +1,195 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #fff;
+    color: #505050;
+    font-family: Verdana, Tahoma, sans-serif;
+}
+
+/* 1. CONTENEDOR GENERAL (90% centrado) */
+#container {
+    width: 90%;
+    margin: 9px auto 40px;
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+        "cabecera"
+        "principal";
+}
+
+/* 2. CABECERA (#F7BD21) -> GRID AREAS CON fr Y FLEX EN EL MENÚ */
+#cabecera {
+    grid-area: cabecera;
+    background-color: #F7BD21;
+    padding: 0 25px;
+
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto;
+    grid-template-rows: 128px 52px;
+    column-gap: 20px;
+    align-items: center;
+
+    grid-template-areas:
+        "logous logomed .    buscar citaprevia"
+        "menu   menu    menu menu   menu";
+}
+
+#logous {
+    grid-area: logous;
+    width: 128px;
+    height: 128px;
+}
+
+#logous img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#logomed {
+    grid-area: logomed;
+    width: 285px;
+}
+
+#logomed img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#buscar {
+    grid-area: buscar;
+    width: 50px;
+    height: 51px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    align-self: start;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#buscar img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+#citaprevia {
+    grid-area: citaprevia;
+    width: 160px;
+    align-self: start;
+}
+
+#citaprevia img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Menú horizontal abajo con FLEXBOX */
+#menu {
+    grid-area: menu;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+#menu a {
+    color: #8C1018;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#menu a:hover,
+#menu a:focus-visible {
+    text-decoration: underline;
+}
+
+#principal {
+    grid-area: principal;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 432px 231px;
+    gap: 45px;
+    padding-bottom: 30px;
+
+    grid-template-areas:
+        "historia historia    historia"
+        "medicina biomedicina master";
+}
+
+#historia {
+    grid-area: historia;
+    padding: 18px 26px;
+    background-image: url("./imagenes_med/presenta.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 75%;
+}
+
+#historia h1 {
+    margin: 0 0 20px;
+    font-size: 28px;
+    line-height: 1.2;
+    text-decoration: underline;
+}
+
+#historia>span {
+    display: block;
+    width: 365px;
+    max-width: 100%;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 1.17;
+}
+
+/* 4. TARJETAS INFERIORES */
+#medicina {
+    grid-area: medicina;
+    background-image: url("./imagenes_med/grado-medicina.jpg");
+}
+
+#biomedicina {
+    grid-area: biomedicina;
+    background-image: url("./imagenes_med/grado-bioquimica.jpg");
+}
+
+#master {
+    grid-area: master;
+    background-image: url("./imagenes_med/master-investigacion.jpg");
+}
+
+#medicina,
+#biomedicina,
+#master {
+    padding: 15px 8px;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 75%;
+}
+
+#medicina h1,
+#biomedicina h1,
+#master h1 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+#medicina h1 span,
+#biomedicina h1 span,
+#master h1 span {
+    display: block;
+    font-size: 28px;
+    text-decoration: underline;
+}

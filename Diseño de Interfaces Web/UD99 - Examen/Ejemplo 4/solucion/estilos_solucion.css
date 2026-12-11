@@ -1,0 +1,357 @@
+/* SOLUCIÓN · Examen CSS Flexbox + Grid Areas
+   Copia este contenido en css/estilos.css para comprobar el resultado. */
+
+/* 1. ESTILOS GENERALES */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #efe3d0;
+  color: #2b2b2b;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #3e2723;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* 2. GRID AREAS: estructura de la página */
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #fff8ee;
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.15);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-areas:
+    "cabecera cabecera"
+    "hero     hero"
+    "lateral  principal"
+    "galeria  galeria"
+    "pie      pie";
+  column-gap: 24px;
+}
+
+.cabecera {
+  grid-area: cabecera;
+}
+
+.hero {
+  grid-area: hero;
+}
+
+.lateral {
+  grid-area: lateral;
+}
+
+.principal {
+  grid-area: principal;
+}
+
+.galeria {
+  grid-area: galeria;
+}
+
+.pie {
+  grid-area: pie;
+}
+
+/* 3. FLEXBOX: cabecera y menú */
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #3e2723;
+  padding: 12px 32px;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+}
+
+.menu ul {
+  display: flex;
+  gap: 28px;
+}
+
+.menu a {
+  color: #fff8ee;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 2px;
+  border-bottom: 3px solid transparent;
+}
+
+.menu a:hover {
+  border-bottom-color: #d97b29;
+}
+
+/* 4. FLEXBOX: hero */
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: #f1dfc4;
+  padding: 32px;
+}
+
+.hero-texto {
+  flex: 1;
+}
+
+.hero h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.hero-imagen {
+  width: 45%;
+  border-radius: 16px;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 20px;
+  background: #d97b29;
+  color: #fff;
+  padding: 12px 26px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Lateral */
+.lateral {
+  background: #f1dfc4;
+  margin: 24px 0 0 24px;
+  padding: 20px;
+  border-radius: 12px;
+  align-self: start;
+}
+
+.lateral h2 {
+  font-size: 22px;
+}
+
+.lateral ul {
+  margin-bottom: 16px;
+}
+
+.lateral li,
+.lateral p {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+/* Principal */
+.principal {
+  padding: 24px 24px 0 0;
+}
+
+.principal>p {
+  margin-bottom: 16px;
+}
+
+/* 5. FLEXBOX: tarjetas */
+.tarjetas {
+  display: flex;
+  gap: 20px;
+}
+
+.tarjeta {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e0cfb8;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 18px;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.tarjeta p {
+  padding: 0 14px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.precio {
+  display: inline-block;
+  background: #d97b29;
+  color: #fff;
+  font-weight: bold;
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+/* 6. GRID AREAS: mosaico de la galería */
+.galeria {
+  padding: 24px 24px 0;
+}
+
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 170px);
+  grid-template-areas:
+    "g1 g1 g2"
+    "g1 g1 g3"
+    "g4 g5 g3";
+  gap: 12px;
+}
+
+.foto1 {
+  grid-area: g1;
+}
+
+.foto2 {
+  grid-area: g2;
+}
+
+.foto3 {
+  grid-area: g3;
+}
+
+.foto4 {
+  grid-area: g4;
+}
+
+.foto5 {
+  grid-area: g5;
+}
+
+.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* 7. FLEXBOX: pie */
+.pie {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  background: #3e2723;
+  color: #fff8ee;
+  padding: 32px;
+  margin-top: 24px;
+}
+
+.pie-col {
+  flex: 1;
+}
+
+.pie h3 {
+  color: #f1b27a;
+}
+
+.pie li {
+  margin-bottom: 6px;
+}
+
+.pie a {
+  color: #fff8ee;
+  text-decoration: none;
+}
+
+.pie a:hover {
+  text-decoration: underline;
+}
+
+/* 8. EXTRA: versión móvil */
+@media (max-width: 768px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "cabecera"
+      "hero"
+      "principal"
+      "lateral"
+      "galeria"
+      "pie";
+  }
+
+  .cabecera {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .menu ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero {
+    flex-direction: column;
+  }
+
+  .hero-imagen {
+    width: 100%;
+  }
+
+  .lateral {
+    margin: 0 24px;
+  }
+
+  .principal {
+    padding: 0 24px;
+  }
+
+  .principal,
+  .lateral {
+    margin-top: 24px;
+  }
+
+  .tarjetas {
+    flex-direction: column;
+  }
+
+  .mosaico {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 200px 150px 150px;
+    grid-template-areas:
+      "g1 g1"
+      "g2 g3"
+      "g4 g5";
+  }
+
+  .pie {
+    flex-direction: column;
+  }
+}

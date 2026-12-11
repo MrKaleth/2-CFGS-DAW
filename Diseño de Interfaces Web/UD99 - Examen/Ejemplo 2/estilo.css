@@ -1,0 +1,183 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ffffff;
+    color: #505050;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#container {
+    width: 90%;
+    margin: 9px auto 40px;
+    display: grid;
+    grid-template-rows: 180px auto;
+    grid-template-areas:
+        "cabecera"
+        "principal";
+}
+
+#cabecera {
+    grid-area: cabecera;
+    background-color: #FFD032;
+    display: grid;
+    grid-template-columns: auto auto 1fr auto auto;
+    grid-template-rows: 128px 52px;
+    grid-template-areas:
+        "logous logomed .    buscar citaprevia"
+        "menu   menu    menu menu   menu";
+}
+
+#logous {
+    grid-area: logous;
+    width: 128px;
+    height: 128px;
+}
+
+#logous img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#logomed {
+    grid-area: logomed;
+    width: 285px;
+    margin-left: 32px;
+}
+
+#logomed img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#buscar {
+    grid-area: buscar;
+    width: 50px;
+    height: 51px;
+    margin-right: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#buscar img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#citaprevia {
+    grid-area: citaprevia;
+    width: 160px;
+    margin-right: 34px;
+}
+
+#citaprevia img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#menu {
+    grid-area: menu;
+    height: 52px;
+    padding: 0 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+#menu a {
+    color: #8C1018;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#menu a:hover {
+    text-decoration: underline;
+}
+
+#principal {
+    grid-area: principal;
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1fr auto;
+    grid-template-rows: 432px 231px;
+    gap: 51px 4%;
+    grid-template-areas:
+        "historia historia historia    historia historia"
+        ".        medicina biomedicina master   .";
+}
+
+#historia {
+    grid-area: historia;
+    height: 432px;
+    padding: 18px 26px;
+    background: url("./imagenes_med/presenta.jpg") center / cover no-repeat;
+    opacity: 0.75;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+#historia h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    text-decoration: underline;
+}
+
+#historia span {
+    width: 355px;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+#medicina {
+    grid-area: medicina;
+    background: url("./imagenes_med/grado-medicina.jpg") center / cover no-repeat;
+}
+
+#biomedicina {
+    grid-area: biomedicina;
+    background: url("./imagenes_med/grado-bioquimica.jpg") center / cover no-repeat;
+}
+
+#master {
+    grid-area: master;
+    background: url("./imagenes_med/master-investigacion.jpg") center / cover no-repeat;
+}
+
+#medicina,
+#biomedicina,
+#master {
+    height: 231px;
+    padding: 15px 10px;
+    opacity: 0.75;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+#medicina h1,
+#biomedicina h1,
+#master h1 {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+#medicina h1 span,
+#biomedicina h1 span,
+#master h1 span {
+    display: block;
+    font-size: 26px;
+    text-decoration: underline;
+}
