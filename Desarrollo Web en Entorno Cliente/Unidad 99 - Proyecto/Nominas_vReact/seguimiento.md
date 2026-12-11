@@ -34,3 +34,20 @@
 ### Trabajo en casa
 - **Qué he añadido o corregido:** **NO APLICA** -- No se ha necesitado completar tarea en casa.
 - **Cómo lo he comprobado:** **NO APLICA** -- No se ha necesitado realizar comprobaciones en casa.
+
+## 10 de diciembre
+
+### Trabajo en clase
+- **Qué he hecho funcionar:** 
+  - Instalación y configuración de **React Router 7** (`BrowserRouter` en `main.jsx` y `Routes`/`Route` en `App.jsx`) moviendo el listado principal a `/empleados` (con redirección desde `/`).
+  - Enlace `<Link to="/empleados/...">` («Ver ficha») en `Empleado.jsx` usando el `dni` de cada fila.
+  - Nuevo componente `FichaEmpleado.jsx` que recupera `:dni` mediante `useParams()`, localiza al empleado con `.find()` en la colección completa, muestra su DNI, nombre y categoría, e incluye el enlace «Volver al listado» manteniendo el estado y el filtro seleccionado en `App.jsx`.
+- **Cómo lo he comprobado:** 
+  - Navegando entre `/empleados` y las fichas individuales (`/empleados/:dni`), verificando que el filtro por categoría se conserva al regresar y que no se lanzan peticiones `GET` extra en la pestaña **Red**.
+  - Probando todos los escenarios de error: deteniendo `json-server`, modificando la URL en `conexion.js` para forzar un error HTTP, y alterando manualmente el `dni` en la barra del navegador para comprobar el aviso de empleado no encontrado.
+- **Qué queda pendiente o dónde me he atascado:** 
+  - Tuve un pequeño fallo al importar `link` en minúscula en `Empleado.jsx` y usar `.id` en lugar de `.dni` en la ruta, pero quedó corregido al momento.
+
+### Trabajo en casa
+- **Qué he añadido o corregido:** **NO APLICA** -- No se ha necesitado completar tarea en casa.
+- **Cómo lo he comprobado:** **NO APLICA** -- No se ha necesitado realizar comprobaciones en casa.

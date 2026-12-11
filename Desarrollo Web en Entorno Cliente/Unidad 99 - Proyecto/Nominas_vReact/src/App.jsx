@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react"
-import { Cabecera } from "./components/Cabecera"
-import { FiltroCategoria } from "./components/FiltroCategoria"
-import ListaEmpleados from "./components/ListaEmpleados"
-import { listarEmpleados } from "./js/conexion"
+import { useEffect, useState } from "react";
+import { Navigate, Route, Routes } from "react-router";
+import { Cabecera } from "./components/Cabecera";
+import FichaEmpleado from "./components/FichaEmpleado";
+import { FiltroCategoria } from "./components/FiltroCategoria";
+import ListaEmpleados from "./components/ListaEmpleados";
+import { listarEmpleados } from "./js/conexion";
 
 const App = () => {
   const [empleados, setEmpleados] = useState([]);
@@ -51,18 +53,38 @@ const App = () => {
   return (
     <>
       <Cabecera />
-      <FiltroCategoria
-        categoriaSeleccionada={categoria}
-        cambiarCategoria={cambiarCategoria}
-      />
-      <ListaEmpleados
-        empleados={empleadosVisibles}
-        totalEmpleados={empleados.length}
-        cargando={cargando}
-        error={error}
-      />
+      <Routes>
+        <Route path="/" element={<Navigate to="/empleados" replace />} />
+        <Route
+          path="/empleados"
+          element={
+            <>
+              <FiltroCategoria
+                categoriaSeleccionada={categoria}
+                cambiarCategoria={cambiarCategoria}
+              />
+              <ListaEmpleados
+                empleados={empleadosVisibles}
+                totalEmpleados={empleados.length}
+                cargando={cargando}
+                error={error}
+              />
+            </>
+          }
+        />
+        <Route
+          path="/empleados/:dni"
+          element={
+            <FichaEmpleado
+              empleados={empleados}
+              cargando={cargando}
+              error={error}
+            />
+          }
+        />
+      </Routes>
     </>
-  )
-}
+  );
+};
 
-export default App
+export default App;
